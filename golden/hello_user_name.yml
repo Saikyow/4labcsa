@@ -44,306 +44,306 @@ in_stdin: |
       (50, 'A'), (1050, 'l'), (2050, 'i'), (3050, 'c'), (4050, 'e'), (5050, '\n'),
   ]
 out_log: |
-  DEBUG   machine:log           TICK:      1 | 0x0000 fetch  | PC: 0x0000 AR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 ; reset vector
-  DEBUG   machine:log           TICK:      2 | 0x0000 read   | PC: 0x0000 AR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | mem read 0x0000: miss set 0 way 0, fill 0x0000, wait memory (10 left) ; reset vector
-  DEBUG   machine:log           TICK:      3 | 0x0000 read   | PC: 0x0000 AR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (9 left) ; reset vector
-  DEBUG   machine:log           TICK:      4 | 0x0000 read   | PC: 0x0000 AR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (8 left) ; reset vector
-  DEBUG   machine:log           TICK:      5 | 0x0000 read   | PC: 0x0000 AR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (7 left) ; reset vector
-  DEBUG   machine:log           TICK:      6 | 0x0000 read   | PC: 0x0000 AR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (6 left) ; reset vector
-  DEBUG   machine:log           TICK:      7 | 0x0000 read   | PC: 0x0000 AR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (5 left) ; reset vector
-  DEBUG   machine:log           TICK:      8 | 0x0000 read   | PC: 0x0000 AR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (4 left) ; reset vector
-  DEBUG   machine:log           TICK:      9 | 0x0000 read   | PC: 0x0000 AR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (3 left) ; reset vector
-  DEBUG   machine:log           TICK:     10 | 0x0000 read   | PC: 0x0000 AR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (2 left) ; reset vector
-  DEBUG   machine:log           TICK:     11 | 0x0000 read   | PC: 0x0000 AR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (1 left) ; reset vector
-  DEBUG   machine:log           TICK:     12 | 0x0000 read   | PC: 0x0004 AR: 0x0000 IR: jmp 0x0008  TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 ; reset vector
-  DEBUG   machine:log           TICK:     13 | 0x0000 exec 1 | PC: 0x0008 AR: 0x0000 IR: jmp 0x0008  TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 ; reset vector
-  DEBUG   machine:log           TICK:     14 | 0x0008 fetch  | PC: 0x0008 AR: 0x0008 IR: jmp 0x0008  TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 ; start: enable interrupts
-  DEBUG   machine:log           TICK:     15 | 0x0008 read   | PC: 0x000C AR: 0x0008 IR: ei          TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | mem read 0x0008: hit set 0 way 0 ; start: enable interrupts
-  DEBUG   machine:log           TICK:     16 | 0x0008 exec 1 | PC: 0x000C AR: 0x0008 IR: ei          TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 1 INT: 0 ; start: enable interrupts
-  DEBUG   machine:log           TICK:     17 | 0x000C fetch  | PC: 0x000C AR: 0x000C IR: ei          TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 1 INT: 0 ; start
-  DEBUG   machine:log           TICK:     18 | 0x000C read   | PC: 0x0010 AR: 0x000C IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 1 INT: 0 | mem read 0x000C: hit set 0 way 0 ; start
-  DEBUG   machine:log           TICK:     19 | 0x000C exec 1 | PC: 0x0154 AR: 0x000C IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 ; start
-  DEBUG   machine:log           TICK:     20 | 0x0154 fetch  | PC: 0x0154 AR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     21 | 0x0154 read   | PC: 0x0154 AR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | mem read 0x0154: miss set 5 way 0, fill 0x0150, wait memory (10 left) ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     22 | 0x0154 read   | PC: 0x0154 AR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (9 left) ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     23 | 0x0154 read   | PC: 0x0154 AR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (8 left) ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     24 | 0x0154 read   | PC: 0x0154 AR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (7 left) ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     25 | 0x0154 read   | PC: 0x0154 AR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (6 left) ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     26 | 0x0154 read   | PC: 0x0154 AR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (5 left) ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     27 | 0x0154 read   | PC: 0x0154 AR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (4 left) ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     28 | 0x0154 read   | PC: 0x0154 AR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (3 left) ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     29 | 0x0154 read   | PC: 0x0154 AR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (2 left) ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     30 | 0x0154 read   | PC: 0x0154 AR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (1 left) ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     31 | 0x0154 read   | PC: 0x0158 AR: 0x0154 IR: push 836    TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     32 | 0x0154 exec 1 | PC: 0x0158 AR: 0x0154 IR: push 836    TOS: 836 NOS: 0 SP: 1 RSP: 1 IE: 1 INT: 0 ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     33 | 0x0158 fetch  | PC: 0x0158 AR: 0x0158 IR: push 836    TOS: 836 NOS: 0 SP: 1 RSP: 1 IE: 1 INT: 0 ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     34 | 0x0158 read   | PC: 0x015C AR: 0x0158 IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 1 IE: 1 INT: 0 | mem read 0x0158: hit set 5 way 0 ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     35 | 0x0158 exec 1 | PC: 0x00CC AR: 0x0158 IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 28: print_str("What is your name?\n");
-  DEBUG   machine:log           TICK:     36 | 0x00CC fetch  | PC: 0x00CC AR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     37 | 0x00CC read   | PC: 0x00CC AR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x00CC: miss set 12 way 0, fill 0x00C0, wait memory (10 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     38 | 0x00CC read   | PC: 0x00CC AR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     39 | 0x00CC read   | PC: 0x00CC AR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     40 | 0x00CC read   | PC: 0x00CC AR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     41 | 0x00CC read   | PC: 0x00CC AR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     42 | 0x00CC read   | PC: 0x00CC AR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     43 | 0x00CC read   | PC: 0x00CC AR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     44 | 0x00CC read   | PC: 0x00CC AR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     45 | 0x00CC read   | PC: 0x00CC AR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     46 | 0x00CC read   | PC: 0x00CC AR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     47 | 0x00CC read   | PC: 0x00D0 AR: 0x00CC IR: push 828    TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     48 | 0x00CC exec 1 | PC: 0x00D0 AR: 0x00CC IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     49 | 0x00D0 fetch  | PC: 0x00D0 AR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     50 | 0x00D0 read   | PC: 0x00D0 AR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | input 'A' -> IRQ, mem read 0x00D0: miss set 13 way 0, fill 0x00D0, wait memory (10 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     51 | 0x00D0 read   | PC: 0x00D0 AR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     52 | 0x00D0 read   | PC: 0x00D0 AR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     53 | 0x00D0 read   | PC: 0x00D0 AR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     54 | 0x00D0 read   | PC: 0x00D0 AR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     55 | 0x00D0 read   | PC: 0x00D0 AR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     56 | 0x00D0 read   | PC: 0x00D0 AR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     57 | 0x00D0 read   | PC: 0x00D0 AR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     58 | 0x00D0 read   | PC: 0x00D0 AR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     59 | 0x00D0 read   | PC: 0x00D0 AR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     60 | 0x00D0 read   | PC: 0x00D4 AR: 0x00D0 IR: store       TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     61 | 0x00D0 exec 1 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     62 | 0x00D0 exec 2 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem write 0x033C: miss set 3 way 0, fill 0x0330, wait memory (10 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     63 | 0x00D0 exec 2 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     64 | 0x00D0 exec 2 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     65 | 0x00D0 exec 2 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     66 | 0x00D0 exec 2 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     67 | 0x00D0 exec 2 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     68 | 0x00D0 exec 2 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     69 | 0x00D0 exec 2 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     70 | 0x00D0 exec 2 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     71 | 0x00D0 exec 2 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     72 | 0x00D0 exec 2 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     73 | 0x00D0 exec 3 | PC: 0x00D4 AR: 0x033C IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     74 | 0x00D0 irq    | PC: 0x0004 AR: 0x033C IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; 19: fn print_str(s) {
-  DEBUG   machine:log           TICK:     75 | 0x0004 fetch  | PC: 0x0004 AR: 0x0004 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; interrupt vector
-  DEBUG   machine:log           TICK:     76 | 0x0004 read   | PC: 0x0008 AR: 0x0004 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | mem read 0x0004: hit set 0 way 0 ; interrupt vector
-  DEBUG   machine:log           TICK:     77 | 0x0004 exec 1 | PC: 0x0014 AR: 0x0004 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; interrupt vector
-  DEBUG   machine:log           TICK:     78 | 0x0014 fetch  | PC: 0x0014 AR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     79 | 0x0014 read   | PC: 0x0014 AR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | mem read 0x0014: miss set 1 way 0, fill 0x0010, wait memory (10 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     80 | 0x0014 read   | PC: 0x0014 AR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     81 | 0x0014 read   | PC: 0x0014 AR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     82 | 0x0014 read   | PC: 0x0014 AR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     83 | 0x0014 read   | PC: 0x0014 AR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     84 | 0x0014 read   | PC: 0x0014 AR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     85 | 0x0014 read   | PC: 0x0014 AR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     86 | 0x0014 read   | PC: 0x0014 AR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     87 | 0x0014 read   | PC: 0x0014 AR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     88 | 0x0014 read   | PC: 0x0014 AR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     89 | 0x0014 read   | PC: 0x0018 AR: 0x0014 IR: in 0        TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     90 | 0x0014 exec 1 | PC: 0x0018 AR: 0x0014 IR: in 0        TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | in 'A' ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     91 | 0x0018 fetch  | PC: 0x0018 AR: 0x0018 IR: in 0        TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     92 | 0x0018 read   | PC: 0x001C AR: 0x0018 IR: push 624    TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem read 0x0018: hit set 1 way 0 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     93 | 0x0018 exec 1 | PC: 0x001C AR: 0x0018 IR: push 624    TOS: 624 NOS: 65 SP: 2 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     94 | 0x001C fetch  | PC: 0x001C AR: 0x001C IR: push 624    TOS: 624 NOS: 65 SP: 2 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     95 | 0x001C read   | PC: 0x0020 AR: 0x001C IR: push 692    TOS: 624 NOS: 65 SP: 2 RSP: 3 IE: 0 INT: 1 | mem read 0x001C: hit set 1 way 0 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     96 | 0x001C exec 1 | PC: 0x0020 AR: 0x001C IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     97 | 0x0020 fetch  | PC: 0x0020 AR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     98 | 0x0020 read   | PC: 0x0020 AR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | mem read 0x0020: miss set 2 way 0, fill 0x0020, wait memory (10 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:     99 | 0x0020 read   | PC: 0x0020 AR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    100 | 0x0020 read   | PC: 0x0020 AR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    101 | 0x0020 read   | PC: 0x0020 AR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    102 | 0x0020 read   | PC: 0x0020 AR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    103 | 0x0020 read   | PC: 0x0020 AR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    104 | 0x0020 read   | PC: 0x0020 AR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    105 | 0x0020 read   | PC: 0x0020 AR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    106 | 0x0020 read   | PC: 0x0020 AR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    107 | 0x0020 read   | PC: 0x0020 AR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    108 | 0x0020 read   | PC: 0x0024 AR: 0x0020 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    109 | 0x0020 exec 1 | PC: 0x0024 AR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    110 | 0x0020 exec 2 | PC: 0x0024 AR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | mem read 0x02B4: miss set 11 way 0, fill 0x02B0, wait memory (10 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    111 | 0x0020 exec 2 | PC: 0x0024 AR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    112 | 0x0020 exec 2 | PC: 0x0024 AR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    113 | 0x0020 exec 2 | PC: 0x0024 AR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    114 | 0x0020 exec 2 | PC: 0x0024 AR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    115 | 0x0020 exec 2 | PC: 0x0024 AR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    116 | 0x0020 exec 2 | PC: 0x0024 AR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    117 | 0x0020 exec 2 | PC: 0x0024 AR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    118 | 0x0020 exec 2 | PC: 0x0024 AR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    119 | 0x0020 exec 2 | PC: 0x0024 AR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    120 | 0x0020 exec 2 | PC: 0x0024 AR: 0x02B4 IR: load        TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    121 | 0x0024 fetch  | PC: 0x0024 AR: 0x0024 IR: load        TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    122 | 0x0024 read   | PC: 0x0028 AR: 0x0024 IR: push 15     TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | mem read 0x0024: hit set 2 way 0 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    123 | 0x0024 exec 1 | PC: 0x0028 AR: 0x0024 IR: push 15     TOS: 15 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    124 | 0x0028 fetch  | PC: 0x0028 AR: 0x0028 IR: push 15     TOS: 15 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    125 | 0x0028 read   | PC: 0x002C AR: 0x0028 IR: and         TOS: 15 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | mem read 0x0028: hit set 2 way 0 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    126 | 0x0028 exec 1 | PC: 0x002C AR: 0x0028 IR: and         TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    127 | 0x002C fetch  | PC: 0x002C AR: 0x002C IR: and         TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    128 | 0x002C read   | PC: 0x0030 AR: 0x002C IR: push 2      TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | mem read 0x002C: hit set 2 way 0 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    129 | 0x002C exec 1 | PC: 0x0030 AR: 0x002C IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    130 | 0x0030 fetch  | PC: 0x0030 AR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    131 | 0x0030 read   | PC: 0x0030 AR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | mem read 0x0030: miss set 3 way 1, fill 0x0030, wait memory (10 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    132 | 0x0030 read   | PC: 0x0030 AR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    133 | 0x0030 read   | PC: 0x0030 AR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    134 | 0x0030 read   | PC: 0x0030 AR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    135 | 0x0030 read   | PC: 0x0030 AR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    136 | 0x0030 read   | PC: 0x0030 AR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    137 | 0x0030 read   | PC: 0x0030 AR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    138 | 0x0030 read   | PC: 0x0030 AR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    139 | 0x0030 read   | PC: 0x0030 AR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    140 | 0x0030 read   | PC: 0x0030 AR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    141 | 0x0030 read   | PC: 0x0034 AR: 0x0030 IR: shl         TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    142 | 0x0030 exec 1 | PC: 0x0034 AR: 0x0030 IR: shl         TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    143 | 0x0034 fetch  | PC: 0x0034 AR: 0x0034 IR: shl         TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    144 | 0x0034 read   | PC: 0x0038 AR: 0x0034 IR: add         TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | mem read 0x0034: hit set 3 way 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    145 | 0x0034 exec 1 | PC: 0x0038 AR: 0x0034 IR: add         TOS: 624 NOS: 65 SP: 2 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    146 | 0x0038 fetch  | PC: 0x0038 AR: 0x0038 IR: add         TOS: 624 NOS: 65 SP: 2 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    147 | 0x0038 read   | PC: 0x003C AR: 0x0038 IR: store       TOS: 624 NOS: 65 SP: 2 RSP: 3 IE: 0 INT: 1 | mem read 0x0038: hit set 3 way 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    148 | 0x0038 exec 1 | PC: 0x003C AR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    149 | 0x0038 exec 2 | PC: 0x003C AR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem write 0x0270: miss set 7 way 0, fill 0x0270, wait memory (10 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    150 | 0x0038 exec 2 | PC: 0x003C AR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    151 | 0x0038 exec 2 | PC: 0x003C AR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    152 | 0x0038 exec 2 | PC: 0x003C AR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    153 | 0x0038 exec 2 | PC: 0x003C AR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    154 | 0x0038 exec 2 | PC: 0x003C AR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    155 | 0x0038 exec 2 | PC: 0x003C AR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    156 | 0x0038 exec 2 | PC: 0x003C AR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    157 | 0x0038 exec 2 | PC: 0x003C AR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    158 | 0x0038 exec 2 | PC: 0x003C AR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    159 | 0x0038 exec 2 | PC: 0x003C AR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    160 | 0x0038 exec 3 | PC: 0x003C AR: 0x0270 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
-  DEBUG   machine:log           TICK:    161 | 0x003C fetch  | PC: 0x003C AR: 0x003C IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    162 | 0x003C read   | PC: 0x0040 AR: 0x003C IR: push 692    TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | mem read 0x003C: hit set 3 way 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    163 | 0x003C exec 1 | PC: 0x0040 AR: 0x003C IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    164 | 0x0040 fetch  | PC: 0x0040 AR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    165 | 0x0040 read   | PC: 0x0040 AR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem read 0x0040: miss set 4 way 0, fill 0x0040, wait memory (10 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    166 | 0x0040 read   | PC: 0x0040 AR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    167 | 0x0040 read   | PC: 0x0040 AR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    168 | 0x0040 read   | PC: 0x0040 AR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    169 | 0x0040 read   | PC: 0x0040 AR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    170 | 0x0040 read   | PC: 0x0040 AR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    171 | 0x0040 read   | PC: 0x0040 AR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    172 | 0x0040 read   | PC: 0x0040 AR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    173 | 0x0040 read   | PC: 0x0040 AR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    174 | 0x0040 read   | PC: 0x0040 AR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    175 | 0x0040 read   | PC: 0x0044 AR: 0x0040 IR: load        TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    176 | 0x0040 exec 1 | PC: 0x0044 AR: 0x02B4 IR: load        TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    177 | 0x0040 exec 2 | PC: 0x0044 AR: 0x02B4 IR: load        TOS: 0 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem read 0x02B4: hit set 11 way 0 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    178 | 0x0044 fetch  | PC: 0x0044 AR: 0x0044 IR: load        TOS: 0 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    179 | 0x0044 read   | PC: 0x0048 AR: 0x0044 IR: push 1      TOS: 0 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem read 0x0044: hit set 4 way 0 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    180 | 0x0044 exec 1 | PC: 0x0048 AR: 0x0044 IR: push 1      TOS: 1 NOS: 0 SP: 2 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    181 | 0x0048 fetch  | PC: 0x0048 AR: 0x0048 IR: push 1      TOS: 1 NOS: 0 SP: 2 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    182 | 0x0048 read   | PC: 0x004C AR: 0x0048 IR: add         TOS: 1 NOS: 0 SP: 2 RSP: 3 IE: 0 INT: 1 | mem read 0x0048: hit set 4 way 0 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    183 | 0x0048 exec 1 | PC: 0x004C AR: 0x0048 IR: add         TOS: 1 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    184 | 0x004C fetch  | PC: 0x004C AR: 0x004C IR: add         TOS: 1 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    185 | 0x004C read   | PC: 0x0050 AR: 0x004C IR: push 692    TOS: 1 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem read 0x004C: hit set 4 way 0 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    186 | 0x004C exec 1 | PC: 0x0050 AR: 0x004C IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    187 | 0x0050 fetch  | PC: 0x0050 AR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    188 | 0x0050 read   | PC: 0x0050 AR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | mem read 0x0050: miss set 5 way 1, fill 0x0050, wait memory (10 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    189 | 0x0050 read   | PC: 0x0050 AR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    190 | 0x0050 read   | PC: 0x0050 AR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    191 | 0x0050 read   | PC: 0x0050 AR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    192 | 0x0050 read   | PC: 0x0050 AR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    193 | 0x0050 read   | PC: 0x0050 AR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    194 | 0x0050 read   | PC: 0x0050 AR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    195 | 0x0050 read   | PC: 0x0050 AR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    196 | 0x0050 read   | PC: 0x0050 AR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    197 | 0x0050 read   | PC: 0x0050 AR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    198 | 0x0050 read   | PC: 0x0054 AR: 0x0050 IR: store       TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    199 | 0x0050 exec 1 | PC: 0x0054 AR: 0x02B4 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    200 | 0x0050 exec 2 | PC: 0x0054 AR: 0x02B4 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem write 0x02B4: hit set 11 way 0 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    201 | 0x0050 exec 3 | PC: 0x0054 AR: 0x02B4 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
-  DEBUG   machine:log           TICK:    202 | 0x0054 fetch  | PC: 0x0054 AR: 0x0054 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; end of on_input
-  DEBUG   machine:log           TICK:    203 | 0x0054 read   | PC: 0x0058 AR: 0x0054 IR: iret        TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | mem read 0x0054: hit set 5 way 1 ; end of on_input
-  DEBUG   machine:log           TICK:    204 | 0x0054 exec 1 | PC: 0x00D4 AR: 0x0054 IR: iret        TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; end of on_input
-  DEBUG   machine:log           TICK:    205 | 0x00D4 fetch  | PC: 0x00D4 AR: 0x00D4 IR: iret        TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    206 | 0x00D4 read   | PC: 0x00D8 AR: 0x00D4 IR: push 1      TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | mem read 0x00D4: hit set 13 way 0 ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    207 | 0x00D4 exec 1 | PC: 0x00D8 AR: 0x00D4 IR: push 1      TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    208 | 0x00D8 fetch  | PC: 0x00D8 AR: 0x00D8 IR: push 1      TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    209 | 0x00D8 read   | PC: 0x00DC AR: 0x00D8 IR: push 832    TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x00D8: hit set 13 way 0 ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    210 | 0x00D8 exec 1 | PC: 0x00DC AR: 0x00D8 IR: push 832    TOS: 832 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    211 | 0x00DC fetch  | PC: 0x00DC AR: 0x00DC IR: push 832    TOS: 832 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    212 | 0x00DC read   | PC: 0x00E0 AR: 0x00DC IR: store       TOS: 832 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x00DC: hit set 13 way 0 ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    213 | 0x00DC exec 1 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    214 | 0x00DC exec 2 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem write 0x0340: miss set 4 way 1, fill 0x0340, wait memory (10 left) ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    215 | 0x00DC exec 2 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    216 | 0x00DC exec 2 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    217 | 0x00DC exec 2 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    218 | 0x00DC exec 2 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    219 | 0x00DC exec 2 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    220 | 0x00DC exec 2 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    221 | 0x00DC exec 2 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    222 | 0x00DC exec 2 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    223 | 0x00DC exec 2 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    224 | 0x00DC exec 2 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    225 | 0x00DC exec 3 | PC: 0x00E0 AR: 0x0340 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
-  DEBUG   machine:log           TICK:    226 | 0x00E0 fetch  | PC: 0x00E0 AR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    227 | 0x00E0 read   | PC: 0x00E0 AR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | mem read 0x00E0: miss set 14 way 0, fill 0x00E0, wait memory (10 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    228 | 0x00E0 read   | PC: 0x00E0 AR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    229 | 0x00E0 read   | PC: 0x00E0 AR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    230 | 0x00E0 read   | PC: 0x00E0 AR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    231 | 0x00E0 read   | PC: 0x00E0 AR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    232 | 0x00E0 read   | PC: 0x00E0 AR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    233 | 0x00E0 read   | PC: 0x00E0 AR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    234 | 0x00E0 read   | PC: 0x00E0 AR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    235 | 0x00E0 read   | PC: 0x00E0 AR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    236 | 0x00E0 read   | PC: 0x00E0 AR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    237 | 0x00E0 read   | PC: 0x00E4 AR: 0x00E0 IR: push 832    TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    238 | 0x00E0 exec 1 | PC: 0x00E4 AR: 0x00E0 IR: push 832    TOS: 832 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    239 | 0x00E4 fetch  | PC: 0x00E4 AR: 0x00E4 IR: push 832    TOS: 832 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    240 | 0x00E4 read   | PC: 0x00E8 AR: 0x00E4 IR: load        TOS: 832 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x00E4: hit set 14 way 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    241 | 0x00E4 exec 1 | PC: 0x00E8 AR: 0x0340 IR: load        TOS: 832 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    242 | 0x00E4 exec 2 | PC: 0x00E8 AR: 0x0340 IR: load        TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x0340: hit set 4 way 1 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    243 | 0x00E8 fetch  | PC: 0x00E8 AR: 0x00E8 IR: load        TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    244 | 0x00E8 read   | PC: 0x00EC AR: 0x00E8 IR: push 828    TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x00E8: hit set 14 way 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    245 | 0x00E8 exec 1 | PC: 0x00EC AR: 0x00E8 IR: push 828    TOS: 828 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    246 | 0x00EC fetch  | PC: 0x00EC AR: 0x00EC IR: push 828    TOS: 828 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    247 | 0x00EC read   | PC: 0x00F0 AR: 0x00EC IR: load        TOS: 828 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x00EC: hit set 14 way 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    248 | 0x00EC exec 1 | PC: 0x00F0 AR: 0x033C IR: load        TOS: 828 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    249 | 0x00EC exec 2 | PC: 0x00F0 AR: 0x033C IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x033C: hit set 3 way 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    250 | 0x00F0 fetch  | PC: 0x00F0 AR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    251 | 0x00F0 read   | PC: 0x00F0 AR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x00F0: miss set 15 way 0, fill 0x00F0, wait memory (10 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    252 | 0x00F0 read   | PC: 0x00F0 AR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    253 | 0x00F0 read   | PC: 0x00F0 AR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    254 | 0x00F0 read   | PC: 0x00F0 AR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    255 | 0x00F0 read   | PC: 0x00F0 AR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    256 | 0x00F0 read   | PC: 0x00F0 AR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    257 | 0x00F0 read   | PC: 0x00F0 AR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    258 | 0x00F0 read   | PC: 0x00F0 AR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    259 | 0x00F0 read   | PC: 0x00F0 AR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    260 | 0x00F0 read   | PC: 0x00F0 AR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    261 | 0x00F0 read   | PC: 0x00F4 AR: 0x00F0 IR: push 0      TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    262 | 0x00F0 exec 1 | PC: 0x00F4 AR: 0x00F0 IR: push 0      TOS: 0 NOS: 836 SP: 3 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    263 | 0x00F4 fetch  | PC: 0x00F4 AR: 0x00F4 IR: push 0      TOS: 0 NOS: 836 SP: 3 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    264 | 0x00F4 read   | PC: 0x00F8 AR: 0x00F4 IR: push 2      TOS: 0 NOS: 836 SP: 3 RSP: 2 IE: 1 INT: 0 | mem read 0x00F4: hit set 15 way 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    265 | 0x00F4 exec 1 | PC: 0x00F8 AR: 0x00F4 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    266 | 0x00F8 fetch  | PC: 0x00F8 AR: 0x00F8 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    267 | 0x00F8 read   | PC: 0x00FC AR: 0x00F8 IR: shl         TOS: 2 NOS: 0 SP: 4 RSP: 2 IE: 1 INT: 0 | mem read 0x00F8: hit set 15 way 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    268 | 0x00F8 exec 1 | PC: 0x00FC AR: 0x00F8 IR: shl         TOS: 0 NOS: 836 SP: 3 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    269 | 0x00FC fetch  | PC: 0x00FC AR: 0x00FC IR: shl         TOS: 0 NOS: 836 SP: 3 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    270 | 0x00FC read   | PC: 0x0100 AR: 0x00FC IR: add         TOS: 0 NOS: 836 SP: 3 RSP: 2 IE: 1 INT: 0 | mem read 0x00FC: hit set 15 way 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    271 | 0x00FC exec 1 | PC: 0x0100 AR: 0x00FC IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    272 | 0x0100 fetch  | PC: 0x0100 AR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    273 | 0x0100 read   | PC: 0x0100 AR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x0100: miss set 0 way 1, fill 0x0100, wait memory (10 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    274 | 0x0100 read   | PC: 0x0100 AR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    275 | 0x0100 read   | PC: 0x0100 AR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    276 | 0x0100 read   | PC: 0x0100 AR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    277 | 0x0100 read   | PC: 0x0100 AR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    278 | 0x0100 read   | PC: 0x0100 AR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    279 | 0x0100 read   | PC: 0x0100 AR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    280 | 0x0100 read   | PC: 0x0100 AR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    281 | 0x0100 read   | PC: 0x0100 AR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    282 | 0x0100 read   | PC: 0x0100 AR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    283 | 0x0100 read   | PC: 0x0104 AR: 0x0100 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    284 | 0x0100 exec 1 | PC: 0x0104 AR: 0x0344 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    285 | 0x0100 exec 2 | PC: 0x0104 AR: 0x0344 IR: load        TOS: 19 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x0344: hit set 4 way 1 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    286 | 0x0104 fetch  | PC: 0x0104 AR: 0x0104 IR: load        TOS: 19 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    287 | 0x0104 read   | PC: 0x0108 AR: 0x0104 IR: le          TOS: 19 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x0104: hit set 0 way 1 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    288 | 0x0104 exec 1 | PC: 0x0108 AR: 0x0104 IR: le          TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    289 | 0x0108 fetch  | PC: 0x0108 AR: 0x0108 IR: le          TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    290 | 0x0108 read   | PC: 0x010C AR: 0x0108 IR: jz 0x014C   TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x0108: hit set 0 way 1 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    291 | 0x0108 exec 1 | PC: 0x010C AR: 0x0108 IR: jz 0x014C   TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
-  DEBUG   machine:log           TICK:    292 | 0x010C fetch  | PC: 0x010C AR: 0x010C IR: jz 0x014C   TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 22: out(1, s[i]);
-  DEBUG   machine:log           TICK:    293 | 0x010C read   | PC: 0x0110 AR: 0x010C IR: push 828    TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | mem read 0x010C: hit set 0 way 1 ; 22: out(1, s[i]);
-  DEBUG   machine:log           TICK:    294 | 0x010C exec 1 | PC: 0x0110 AR: 0x010C IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 22: out(1, s[i]);
-  DEBUG   machine:log           TICK:    295 | 0x0110 fetch  | PC: 0x0110 AR: 0x0110 IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 22: out(1, s[i]);
-  DEBUG   machine:log           TICK:    296 | 0x0110 read   | PC: 0x0110 AR: 0x0110 IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x0110: miss set 1 way 1, fill 0x0110, wait memory (10 left) ; 22: out(1, s[i]);
-  DEBUG   machine:log           TICK:    297 | 0x0110 read   | PC: 0x0110 AR: 0x0110 IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 22: out(1, s[i]);
-  DEBUG   machine:log           TICK:    298 | 0x0110 read   | PC: 0x0110 AR: 0x0110 IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 22: out(1, s[i]);
-  DEBUG   machine:log           TICK:    299 | 0x0110 read   | PC: 0x0110 AR: 0x0110 IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 22: out(1, s[i]);
-  DEBUG   machine:log           TICK:    300 | 0x0110 read   | PC: 0x0110 AR: 0x0110 IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 22: out(1, s[i]);
+  DEBUG   machine:log           TICK:      1 | 0x0000 fetch  | PC: 0x0000 MAR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 ; reset vector
+  DEBUG   machine:log           TICK:      2 | 0x0000 read   | PC: 0x0000 MAR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | mem read 0x0000: miss set 0 way 0, fill 0x0000, wait memory (10 left) ; reset vector
+  DEBUG   machine:log           TICK:      3 | 0x0000 read   | PC: 0x0000 MAR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (9 left) ; reset vector
+  DEBUG   machine:log           TICK:      4 | 0x0000 read   | PC: 0x0000 MAR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (8 left) ; reset vector
+  DEBUG   machine:log           TICK:      5 | 0x0000 read   | PC: 0x0000 MAR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (7 left) ; reset vector
+  DEBUG   machine:log           TICK:      6 | 0x0000 read   | PC: 0x0000 MAR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (6 left) ; reset vector
+  DEBUG   machine:log           TICK:      7 | 0x0000 read   | PC: 0x0000 MAR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (5 left) ; reset vector
+  DEBUG   machine:log           TICK:      8 | 0x0000 read   | PC: 0x0000 MAR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (4 left) ; reset vector
+  DEBUG   machine:log           TICK:      9 | 0x0000 read   | PC: 0x0000 MAR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (3 left) ; reset vector
+  DEBUG   machine:log           TICK:     10 | 0x0000 read   | PC: 0x0000 MAR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (2 left) ; reset vector
+  DEBUG   machine:log           TICK:     11 | 0x0000 read   | PC: 0x0000 MAR: 0x0000 IR: nop         TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | wait memory (1 left) ; reset vector
+  DEBUG   machine:log           TICK:     12 | 0x0000 read   | PC: 0x0004 MAR: 0x0000 IR: jmp 0x0008  TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 ; reset vector
+  DEBUG   machine:log           TICK:     13 | 0x0000 exec 1 | PC: 0x0008 MAR: 0x0000 IR: jmp 0x0008  TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 ; reset vector
+  DEBUG   machine:log           TICK:     14 | 0x0008 fetch  | PC: 0x0008 MAR: 0x0008 IR: jmp 0x0008  TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 ; start: enable interrupts
+  DEBUG   machine:log           TICK:     15 | 0x0008 read   | PC: 0x000C MAR: 0x0008 IR: ei          TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 0 INT: 0 | mem read 0x0008: hit set 0 way 0 ; start: enable interrupts
+  DEBUG   machine:log           TICK:     16 | 0x0008 exec 1 | PC: 0x000C MAR: 0x0008 IR: ei          TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 1 INT: 0 ; start: enable interrupts
+  DEBUG   machine:log           TICK:     17 | 0x000C fetch  | PC: 0x000C MAR: 0x000C IR: ei          TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 1 INT: 0 ; start
+  DEBUG   machine:log           TICK:     18 | 0x000C read   | PC: 0x0010 MAR: 0x000C IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 0 IE: 1 INT: 0 | mem read 0x000C: hit set 0 way 0 ; start
+  DEBUG   machine:log           TICK:     19 | 0x000C exec 1 | PC: 0x0154 MAR: 0x000C IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 ; start
+  DEBUG   machine:log           TICK:     20 | 0x0154 fetch  | PC: 0x0154 MAR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     21 | 0x0154 read   | PC: 0x0154 MAR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | mem read 0x0154: miss set 5 way 0, fill 0x0150, wait memory (10 left) ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     22 | 0x0154 read   | PC: 0x0154 MAR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (9 left) ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     23 | 0x0154 read   | PC: 0x0154 MAR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (8 left) ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     24 | 0x0154 read   | PC: 0x0154 MAR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (7 left) ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     25 | 0x0154 read   | PC: 0x0154 MAR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (6 left) ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     26 | 0x0154 read   | PC: 0x0154 MAR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (5 left) ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     27 | 0x0154 read   | PC: 0x0154 MAR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (4 left) ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     28 | 0x0154 read   | PC: 0x0154 MAR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (3 left) ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     29 | 0x0154 read   | PC: 0x0154 MAR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (2 left) ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     30 | 0x0154 read   | PC: 0x0154 MAR: 0x0154 IR: call 0x0154 TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 | wait memory (1 left) ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     31 | 0x0154 read   | PC: 0x0158 MAR: 0x0154 IR: push 836    TOS: 0 NOS: 0 SP: 0 RSP: 1 IE: 1 INT: 0 ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     32 | 0x0154 exec 1 | PC: 0x0158 MAR: 0x0154 IR: push 836    TOS: 836 NOS: 0 SP: 1 RSP: 1 IE: 1 INT: 0 ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     33 | 0x0158 fetch  | PC: 0x0158 MAR: 0x0158 IR: push 836    TOS: 836 NOS: 0 SP: 1 RSP: 1 IE: 1 INT: 0 ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     34 | 0x0158 read   | PC: 0x015C MAR: 0x0158 IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 1 IE: 1 INT: 0 | mem read 0x0158: hit set 5 way 0 ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     35 | 0x0158 exec 1 | PC: 0x00CC MAR: 0x0158 IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 28: print_str("What is your name?\n");
+  DEBUG   machine:log           TICK:     36 | 0x00CC fetch  | PC: 0x00CC MAR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     37 | 0x00CC read   | PC: 0x00CC MAR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x00CC: miss set 12 way 0, fill 0x00C0, wait memory (10 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     38 | 0x00CC read   | PC: 0x00CC MAR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     39 | 0x00CC read   | PC: 0x00CC MAR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     40 | 0x00CC read   | PC: 0x00CC MAR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     41 | 0x00CC read   | PC: 0x00CC MAR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     42 | 0x00CC read   | PC: 0x00CC MAR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     43 | 0x00CC read   | PC: 0x00CC MAR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     44 | 0x00CC read   | PC: 0x00CC MAR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     45 | 0x00CC read   | PC: 0x00CC MAR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     46 | 0x00CC read   | PC: 0x00CC MAR: 0x00CC IR: call 0x00CC TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     47 | 0x00CC read   | PC: 0x00D0 MAR: 0x00CC IR: push 828    TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     48 | 0x00CC exec 1 | PC: 0x00D0 MAR: 0x00CC IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     49 | 0x00D0 fetch  | PC: 0x00D0 MAR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     50 | 0x00D0 read   | PC: 0x00D0 MAR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | input 'A' -> IRQ, mem read 0x00D0: miss set 13 way 0, fill 0x00D0, wait memory (10 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     51 | 0x00D0 read   | PC: 0x00D0 MAR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     52 | 0x00D0 read   | PC: 0x00D0 MAR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     53 | 0x00D0 read   | PC: 0x00D0 MAR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     54 | 0x00D0 read   | PC: 0x00D0 MAR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     55 | 0x00D0 read   | PC: 0x00D0 MAR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     56 | 0x00D0 read   | PC: 0x00D0 MAR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     57 | 0x00D0 read   | PC: 0x00D0 MAR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     58 | 0x00D0 read   | PC: 0x00D0 MAR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     59 | 0x00D0 read   | PC: 0x00D0 MAR: 0x00D0 IR: push 828    TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     60 | 0x00D0 read   | PC: 0x00D4 MAR: 0x00D0 IR: store       TOS: 828 NOS: 836 SP: 2 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     61 | 0x00D0 exec 1 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     62 | 0x00D0 exec 2 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem write 0x033C: miss set 3 way 0, fill 0x0330, wait memory (10 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     63 | 0x00D0 exec 2 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     64 | 0x00D0 exec 2 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     65 | 0x00D0 exec 2 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     66 | 0x00D0 exec 2 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     67 | 0x00D0 exec 2 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     68 | 0x00D0 exec 2 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     69 | 0x00D0 exec 2 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     70 | 0x00D0 exec 2 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     71 | 0x00D0 exec 2 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     72 | 0x00D0 exec 2 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 836 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     73 | 0x00D0 exec 3 | PC: 0x00D4 MAR: 0x033C IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     74 | 0x00D0 irq    | PC: 0x0004 MAR: 0x033C IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; 19: fn print_str(s) {
+  DEBUG   machine:log           TICK:     75 | 0x0004 fetch  | PC: 0x0004 MAR: 0x0004 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; interrupt vector
+  DEBUG   machine:log           TICK:     76 | 0x0004 read   | PC: 0x0008 MAR: 0x0004 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | mem read 0x0004: hit set 0 way 0 ; interrupt vector
+  DEBUG   machine:log           TICK:     77 | 0x0004 exec 1 | PC: 0x0014 MAR: 0x0004 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; interrupt vector
+  DEBUG   machine:log           TICK:     78 | 0x0014 fetch  | PC: 0x0014 MAR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     79 | 0x0014 read   | PC: 0x0014 MAR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | mem read 0x0014: miss set 1 way 0, fill 0x0010, wait memory (10 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     80 | 0x0014 read   | PC: 0x0014 MAR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     81 | 0x0014 read   | PC: 0x0014 MAR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     82 | 0x0014 read   | PC: 0x0014 MAR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     83 | 0x0014 read   | PC: 0x0014 MAR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     84 | 0x0014 read   | PC: 0x0014 MAR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     85 | 0x0014 read   | PC: 0x0014 MAR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     86 | 0x0014 read   | PC: 0x0014 MAR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     87 | 0x0014 read   | PC: 0x0014 MAR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     88 | 0x0014 read   | PC: 0x0014 MAR: 0x0014 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     89 | 0x0014 read   | PC: 0x0018 MAR: 0x0014 IR: in 0        TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     90 | 0x0014 exec 1 | PC: 0x0018 MAR: 0x0014 IR: in 0        TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | in 'A' ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     91 | 0x0018 fetch  | PC: 0x0018 MAR: 0x0018 IR: in 0        TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     92 | 0x0018 read   | PC: 0x001C MAR: 0x0018 IR: push 624    TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem read 0x0018: hit set 1 way 0 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     93 | 0x0018 exec 1 | PC: 0x001C MAR: 0x0018 IR: push 624    TOS: 624 NOS: 65 SP: 2 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     94 | 0x001C fetch  | PC: 0x001C MAR: 0x001C IR: push 624    TOS: 624 NOS: 65 SP: 2 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     95 | 0x001C read   | PC: 0x0020 MAR: 0x001C IR: push 692    TOS: 624 NOS: 65 SP: 2 RSP: 3 IE: 0 INT: 1 | mem read 0x001C: hit set 1 way 0 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     96 | 0x001C exec 1 | PC: 0x0020 MAR: 0x001C IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     97 | 0x0020 fetch  | PC: 0x0020 MAR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     98 | 0x0020 read   | PC: 0x0020 MAR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | mem read 0x0020: miss set 2 way 0, fill 0x0020, wait memory (10 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:     99 | 0x0020 read   | PC: 0x0020 MAR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    100 | 0x0020 read   | PC: 0x0020 MAR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    101 | 0x0020 read   | PC: 0x0020 MAR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    102 | 0x0020 read   | PC: 0x0020 MAR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    103 | 0x0020 read   | PC: 0x0020 MAR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    104 | 0x0020 read   | PC: 0x0020 MAR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    105 | 0x0020 read   | PC: 0x0020 MAR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    106 | 0x0020 read   | PC: 0x0020 MAR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    107 | 0x0020 read   | PC: 0x0020 MAR: 0x0020 IR: push 692    TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    108 | 0x0020 read   | PC: 0x0024 MAR: 0x0020 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    109 | 0x0020 exec 1 | PC: 0x0024 MAR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    110 | 0x0020 exec 2 | PC: 0x0024 MAR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | mem read 0x02B4: miss set 11 way 0, fill 0x02B0, wait memory (10 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    111 | 0x0020 exec 2 | PC: 0x0024 MAR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    112 | 0x0020 exec 2 | PC: 0x0024 MAR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    113 | 0x0020 exec 2 | PC: 0x0024 MAR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    114 | 0x0020 exec 2 | PC: 0x0024 MAR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    115 | 0x0020 exec 2 | PC: 0x0024 MAR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    116 | 0x0020 exec 2 | PC: 0x0024 MAR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    117 | 0x0020 exec 2 | PC: 0x0024 MAR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    118 | 0x0020 exec 2 | PC: 0x0024 MAR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    119 | 0x0020 exec 2 | PC: 0x0024 MAR: 0x02B4 IR: load        TOS: 692 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    120 | 0x0020 exec 2 | PC: 0x0024 MAR: 0x02B4 IR: load        TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    121 | 0x0024 fetch  | PC: 0x0024 MAR: 0x0024 IR: load        TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    122 | 0x0024 read   | PC: 0x0028 MAR: 0x0024 IR: push 15     TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | mem read 0x0024: hit set 2 way 0 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    123 | 0x0024 exec 1 | PC: 0x0028 MAR: 0x0024 IR: push 15     TOS: 15 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    124 | 0x0028 fetch  | PC: 0x0028 MAR: 0x0028 IR: push 15     TOS: 15 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    125 | 0x0028 read   | PC: 0x002C MAR: 0x0028 IR: and         TOS: 15 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | mem read 0x0028: hit set 2 way 0 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    126 | 0x0028 exec 1 | PC: 0x002C MAR: 0x0028 IR: and         TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    127 | 0x002C fetch  | PC: 0x002C MAR: 0x002C IR: and         TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    128 | 0x002C read   | PC: 0x0030 MAR: 0x002C IR: push 2      TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | mem read 0x002C: hit set 2 way 0 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    129 | 0x002C exec 1 | PC: 0x0030 MAR: 0x002C IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    130 | 0x0030 fetch  | PC: 0x0030 MAR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    131 | 0x0030 read   | PC: 0x0030 MAR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | mem read 0x0030: miss set 3 way 1, fill 0x0030, wait memory (10 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    132 | 0x0030 read   | PC: 0x0030 MAR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    133 | 0x0030 read   | PC: 0x0030 MAR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    134 | 0x0030 read   | PC: 0x0030 MAR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    135 | 0x0030 read   | PC: 0x0030 MAR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    136 | 0x0030 read   | PC: 0x0030 MAR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    137 | 0x0030 read   | PC: 0x0030 MAR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    138 | 0x0030 read   | PC: 0x0030 MAR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    139 | 0x0030 read   | PC: 0x0030 MAR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    140 | 0x0030 read   | PC: 0x0030 MAR: 0x0030 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    141 | 0x0030 read   | PC: 0x0034 MAR: 0x0030 IR: shl         TOS: 2 NOS: 0 SP: 4 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    142 | 0x0030 exec 1 | PC: 0x0034 MAR: 0x0030 IR: shl         TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    143 | 0x0034 fetch  | PC: 0x0034 MAR: 0x0034 IR: shl         TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    144 | 0x0034 read   | PC: 0x0038 MAR: 0x0034 IR: add         TOS: 0 NOS: 624 SP: 3 RSP: 3 IE: 0 INT: 1 | mem read 0x0034: hit set 3 way 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    145 | 0x0034 exec 1 | PC: 0x0038 MAR: 0x0034 IR: add         TOS: 624 NOS: 65 SP: 2 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    146 | 0x0038 fetch  | PC: 0x0038 MAR: 0x0038 IR: add         TOS: 624 NOS: 65 SP: 2 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    147 | 0x0038 read   | PC: 0x003C MAR: 0x0038 IR: store       TOS: 624 NOS: 65 SP: 2 RSP: 3 IE: 0 INT: 1 | mem read 0x0038: hit set 3 way 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    148 | 0x0038 exec 1 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    149 | 0x0038 exec 2 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem write 0x0270: miss set 7 way 0, fill 0x0270, wait memory (10 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    150 | 0x0038 exec 2 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    151 | 0x0038 exec 2 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    152 | 0x0038 exec 2 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    153 | 0x0038 exec 2 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    154 | 0x0038 exec 2 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    155 | 0x0038 exec 2 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    156 | 0x0038 exec 2 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    157 | 0x0038 exec 2 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    158 | 0x0038 exec 2 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    159 | 0x0038 exec 2 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 65 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    160 | 0x0038 exec 3 | PC: 0x003C MAR: 0x0270 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; 7: buf[tail & 15] = in(0);
+  DEBUG   machine:log           TICK:    161 | 0x003C fetch  | PC: 0x003C MAR: 0x003C IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    162 | 0x003C read   | PC: 0x0040 MAR: 0x003C IR: push 692    TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | mem read 0x003C: hit set 3 way 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    163 | 0x003C exec 1 | PC: 0x0040 MAR: 0x003C IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    164 | 0x0040 fetch  | PC: 0x0040 MAR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    165 | 0x0040 read   | PC: 0x0040 MAR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem read 0x0040: miss set 4 way 0, fill 0x0040, wait memory (10 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    166 | 0x0040 read   | PC: 0x0040 MAR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    167 | 0x0040 read   | PC: 0x0040 MAR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    168 | 0x0040 read   | PC: 0x0040 MAR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    169 | 0x0040 read   | PC: 0x0040 MAR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    170 | 0x0040 read   | PC: 0x0040 MAR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    171 | 0x0040 read   | PC: 0x0040 MAR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    172 | 0x0040 read   | PC: 0x0040 MAR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    173 | 0x0040 read   | PC: 0x0040 MAR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    174 | 0x0040 read   | PC: 0x0040 MAR: 0x0040 IR: push 692    TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    175 | 0x0040 read   | PC: 0x0044 MAR: 0x0040 IR: load        TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    176 | 0x0040 exec 1 | PC: 0x0044 MAR: 0x02B4 IR: load        TOS: 692 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    177 | 0x0040 exec 2 | PC: 0x0044 MAR: 0x02B4 IR: load        TOS: 0 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem read 0x02B4: hit set 11 way 0 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    178 | 0x0044 fetch  | PC: 0x0044 MAR: 0x0044 IR: load        TOS: 0 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    179 | 0x0044 read   | PC: 0x0048 MAR: 0x0044 IR: push 1      TOS: 0 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem read 0x0044: hit set 4 way 0 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    180 | 0x0044 exec 1 | PC: 0x0048 MAR: 0x0044 IR: push 1      TOS: 1 NOS: 0 SP: 2 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    181 | 0x0048 fetch  | PC: 0x0048 MAR: 0x0048 IR: push 1      TOS: 1 NOS: 0 SP: 2 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    182 | 0x0048 read   | PC: 0x004C MAR: 0x0048 IR: add         TOS: 1 NOS: 0 SP: 2 RSP: 3 IE: 0 INT: 1 | mem read 0x0048: hit set 4 way 0 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    183 | 0x0048 exec 1 | PC: 0x004C MAR: 0x0048 IR: add         TOS: 1 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    184 | 0x004C fetch  | PC: 0x004C MAR: 0x004C IR: add         TOS: 1 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    185 | 0x004C read   | PC: 0x0050 MAR: 0x004C IR: push 692    TOS: 1 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem read 0x004C: hit set 4 way 0 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    186 | 0x004C exec 1 | PC: 0x0050 MAR: 0x004C IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    187 | 0x0050 fetch  | PC: 0x0050 MAR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    188 | 0x0050 read   | PC: 0x0050 MAR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | mem read 0x0050: miss set 5 way 1, fill 0x0050, wait memory (10 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    189 | 0x0050 read   | PC: 0x0050 MAR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (9 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    190 | 0x0050 read   | PC: 0x0050 MAR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (8 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    191 | 0x0050 read   | PC: 0x0050 MAR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (7 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    192 | 0x0050 read   | PC: 0x0050 MAR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (6 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    193 | 0x0050 read   | PC: 0x0050 MAR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (5 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    194 | 0x0050 read   | PC: 0x0050 MAR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (4 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    195 | 0x0050 read   | PC: 0x0050 MAR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (3 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    196 | 0x0050 read   | PC: 0x0050 MAR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (2 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    197 | 0x0050 read   | PC: 0x0050 MAR: 0x0050 IR: push 692    TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 | wait memory (1 left) ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    198 | 0x0050 read   | PC: 0x0054 MAR: 0x0050 IR: store       TOS: 692 NOS: 1 SP: 2 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    199 | 0x0050 exec 1 | PC: 0x0054 MAR: 0x02B4 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    200 | 0x0050 exec 2 | PC: 0x0054 MAR: 0x02B4 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem write 0x02B4: hit set 11 way 0 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    201 | 0x0050 exec 3 | PC: 0x0054 MAR: 0x02B4 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; 8: tail = tail + 1;
+  DEBUG   machine:log           TICK:    202 | 0x0054 fetch  | PC: 0x0054 MAR: 0x0054 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 ; end of on_input
+  DEBUG   machine:log           TICK:    203 | 0x0054 read   | PC: 0x0058 MAR: 0x0054 IR: iret        TOS: 0 NOS: 0 SP: 0 RSP: 3 IE: 0 INT: 1 | mem read 0x0054: hit set 5 way 1 ; end of on_input
+  DEBUG   machine:log           TICK:    204 | 0x0054 exec 1 | PC: 0x00D4 MAR: 0x0054 IR: iret        TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; end of on_input
+  DEBUG   machine:log           TICK:    205 | 0x00D4 fetch  | PC: 0x00D4 MAR: 0x00D4 IR: iret        TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    206 | 0x00D4 read   | PC: 0x00D8 MAR: 0x00D4 IR: push 1      TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | mem read 0x00D4: hit set 13 way 0 ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    207 | 0x00D4 exec 1 | PC: 0x00D8 MAR: 0x00D4 IR: push 1      TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    208 | 0x00D8 fetch  | PC: 0x00D8 MAR: 0x00D8 IR: push 1      TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    209 | 0x00D8 read   | PC: 0x00DC MAR: 0x00D8 IR: push 832    TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x00D8: hit set 13 way 0 ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    210 | 0x00D8 exec 1 | PC: 0x00DC MAR: 0x00D8 IR: push 832    TOS: 832 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    211 | 0x00DC fetch  | PC: 0x00DC MAR: 0x00DC IR: push 832    TOS: 832 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    212 | 0x00DC read   | PC: 0x00E0 MAR: 0x00DC IR: store       TOS: 832 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x00DC: hit set 13 way 0 ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    213 | 0x00DC exec 1 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    214 | 0x00DC exec 2 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem write 0x0340: miss set 4 way 1, fill 0x0340, wait memory (10 left) ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    215 | 0x00DC exec 2 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    216 | 0x00DC exec 2 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    217 | 0x00DC exec 2 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    218 | 0x00DC exec 2 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    219 | 0x00DC exec 2 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    220 | 0x00DC exec 2 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    221 | 0x00DC exec 2 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    222 | 0x00DC exec 2 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    223 | 0x00DC exec 2 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    224 | 0x00DC exec 2 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    225 | 0x00DC exec 3 | PC: 0x00E0 MAR: 0x0340 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 20: let i = 1;
+  DEBUG   machine:log           TICK:    226 | 0x00E0 fetch  | PC: 0x00E0 MAR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    227 | 0x00E0 read   | PC: 0x00E0 MAR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | mem read 0x00E0: miss set 14 way 0, fill 0x00E0, wait memory (10 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    228 | 0x00E0 read   | PC: 0x00E0 MAR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    229 | 0x00E0 read   | PC: 0x00E0 MAR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    230 | 0x00E0 read   | PC: 0x00E0 MAR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    231 | 0x00E0 read   | PC: 0x00E0 MAR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    232 | 0x00E0 read   | PC: 0x00E0 MAR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    233 | 0x00E0 read   | PC: 0x00E0 MAR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    234 | 0x00E0 read   | PC: 0x00E0 MAR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    235 | 0x00E0 read   | PC: 0x00E0 MAR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    236 | 0x00E0 read   | PC: 0x00E0 MAR: 0x00E0 IR: store       TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    237 | 0x00E0 read   | PC: 0x00E4 MAR: 0x00E0 IR: push 832    TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    238 | 0x00E0 exec 1 | PC: 0x00E4 MAR: 0x00E0 IR: push 832    TOS: 832 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    239 | 0x00E4 fetch  | PC: 0x00E4 MAR: 0x00E4 IR: push 832    TOS: 832 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    240 | 0x00E4 read   | PC: 0x00E8 MAR: 0x00E4 IR: load        TOS: 832 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x00E4: hit set 14 way 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    241 | 0x00E4 exec 1 | PC: 0x00E8 MAR: 0x0340 IR: load        TOS: 832 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    242 | 0x00E4 exec 2 | PC: 0x00E8 MAR: 0x0340 IR: load        TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x0340: hit set 4 way 1 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    243 | 0x00E8 fetch  | PC: 0x00E8 MAR: 0x00E8 IR: load        TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    244 | 0x00E8 read   | PC: 0x00EC MAR: 0x00E8 IR: push 828    TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x00E8: hit set 14 way 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    245 | 0x00E8 exec 1 | PC: 0x00EC MAR: 0x00E8 IR: push 828    TOS: 828 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    246 | 0x00EC fetch  | PC: 0x00EC MAR: 0x00EC IR: push 828    TOS: 828 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    247 | 0x00EC read   | PC: 0x00F0 MAR: 0x00EC IR: load        TOS: 828 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x00EC: hit set 14 way 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    248 | 0x00EC exec 1 | PC: 0x00F0 MAR: 0x033C IR: load        TOS: 828 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    249 | 0x00EC exec 2 | PC: 0x00F0 MAR: 0x033C IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x033C: hit set 3 way 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    250 | 0x00F0 fetch  | PC: 0x00F0 MAR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    251 | 0x00F0 read   | PC: 0x00F0 MAR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x00F0: miss set 15 way 0, fill 0x00F0, wait memory (10 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    252 | 0x00F0 read   | PC: 0x00F0 MAR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    253 | 0x00F0 read   | PC: 0x00F0 MAR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    254 | 0x00F0 read   | PC: 0x00F0 MAR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    255 | 0x00F0 read   | PC: 0x00F0 MAR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    256 | 0x00F0 read   | PC: 0x00F0 MAR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    257 | 0x00F0 read   | PC: 0x00F0 MAR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    258 | 0x00F0 read   | PC: 0x00F0 MAR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    259 | 0x00F0 read   | PC: 0x00F0 MAR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    260 | 0x00F0 read   | PC: 0x00F0 MAR: 0x00F0 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    261 | 0x00F0 read   | PC: 0x00F4 MAR: 0x00F0 IR: push 0      TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    262 | 0x00F0 exec 1 | PC: 0x00F4 MAR: 0x00F0 IR: push 0      TOS: 0 NOS: 836 SP: 3 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    263 | 0x00F4 fetch  | PC: 0x00F4 MAR: 0x00F4 IR: push 0      TOS: 0 NOS: 836 SP: 3 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    264 | 0x00F4 read   | PC: 0x00F8 MAR: 0x00F4 IR: push 2      TOS: 0 NOS: 836 SP: 3 RSP: 2 IE: 1 INT: 0 | mem read 0x00F4: hit set 15 way 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    265 | 0x00F4 exec 1 | PC: 0x00F8 MAR: 0x00F4 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    266 | 0x00F8 fetch  | PC: 0x00F8 MAR: 0x00F8 IR: push 2      TOS: 2 NOS: 0 SP: 4 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    267 | 0x00F8 read   | PC: 0x00FC MAR: 0x00F8 IR: shl         TOS: 2 NOS: 0 SP: 4 RSP: 2 IE: 1 INT: 0 | mem read 0x00F8: hit set 15 way 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    268 | 0x00F8 exec 1 | PC: 0x00FC MAR: 0x00F8 IR: shl         TOS: 0 NOS: 836 SP: 3 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    269 | 0x00FC fetch  | PC: 0x00FC MAR: 0x00FC IR: shl         TOS: 0 NOS: 836 SP: 3 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    270 | 0x00FC read   | PC: 0x0100 MAR: 0x00FC IR: add         TOS: 0 NOS: 836 SP: 3 RSP: 2 IE: 1 INT: 0 | mem read 0x00FC: hit set 15 way 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    271 | 0x00FC exec 1 | PC: 0x0100 MAR: 0x00FC IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    272 | 0x0100 fetch  | PC: 0x0100 MAR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    273 | 0x0100 read   | PC: 0x0100 MAR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x0100: miss set 0 way 1, fill 0x0100, wait memory (10 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    274 | 0x0100 read   | PC: 0x0100 MAR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    275 | 0x0100 read   | PC: 0x0100 MAR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    276 | 0x0100 read   | PC: 0x0100 MAR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    277 | 0x0100 read   | PC: 0x0100 MAR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    278 | 0x0100 read   | PC: 0x0100 MAR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (5 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    279 | 0x0100 read   | PC: 0x0100 MAR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (4 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    280 | 0x0100 read   | PC: 0x0100 MAR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (3 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    281 | 0x0100 read   | PC: 0x0100 MAR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (2 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    282 | 0x0100 read   | PC: 0x0100 MAR: 0x0100 IR: add         TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | wait memory (1 left) ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    283 | 0x0100 read   | PC: 0x0104 MAR: 0x0100 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    284 | 0x0100 exec 1 | PC: 0x0104 MAR: 0x0344 IR: load        TOS: 836 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    285 | 0x0100 exec 2 | PC: 0x0104 MAR: 0x0344 IR: load        TOS: 19 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x0344: hit set 4 way 1 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    286 | 0x0104 fetch  | PC: 0x0104 MAR: 0x0104 IR: load        TOS: 19 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    287 | 0x0104 read   | PC: 0x0108 MAR: 0x0104 IR: le          TOS: 19 NOS: 1 SP: 2 RSP: 2 IE: 1 INT: 0 | mem read 0x0104: hit set 0 way 1 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    288 | 0x0104 exec 1 | PC: 0x0108 MAR: 0x0104 IR: le          TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    289 | 0x0108 fetch  | PC: 0x0108 MAR: 0x0108 IR: le          TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    290 | 0x0108 read   | PC: 0x010C MAR: 0x0108 IR: jz 0x014C   TOS: 1 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x0108: hit set 0 way 1 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    291 | 0x0108 exec 1 | PC: 0x010C MAR: 0x0108 IR: jz 0x014C   TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 21: while (i <= s[0]) {
+  DEBUG   machine:log           TICK:    292 | 0x010C fetch  | PC: 0x010C MAR: 0x010C IR: jz 0x014C   TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 ; 22: out(1, s[i]);
+  DEBUG   machine:log           TICK:    293 | 0x010C read   | PC: 0x0110 MAR: 0x010C IR: push 828    TOS: 0 NOS: 0 SP: 0 RSP: 2 IE: 1 INT: 0 | mem read 0x010C: hit set 0 way 1 ; 22: out(1, s[i]);
+  DEBUG   machine:log           TICK:    294 | 0x010C exec 1 | PC: 0x0110 MAR: 0x010C IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 22: out(1, s[i]);
+  DEBUG   machine:log           TICK:    295 | 0x0110 fetch  | PC: 0x0110 MAR: 0x0110 IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 22: out(1, s[i]);
+  DEBUG   machine:log           TICK:    296 | 0x0110 read   | PC: 0x0110 MAR: 0x0110 IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x0110: miss set 1 way 1, fill 0x0110, wait memory (10 left) ; 22: out(1, s[i]);
+  DEBUG   machine:log           TICK:    297 | 0x0110 read   | PC: 0x0110 MAR: 0x0110 IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (9 left) ; 22: out(1, s[i]);
+  DEBUG   machine:log           TICK:    298 | 0x0110 read   | PC: 0x0110 MAR: 0x0110 IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (8 left) ; 22: out(1, s[i]);
+  DEBUG   machine:log           TICK:    299 | 0x0110 read   | PC: 0x0110 MAR: 0x0110 IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (7 left) ; 22: out(1, s[i]);
+  DEBUG   machine:log           TICK:    300 | 0x0110 read   | PC: 0x0110 MAR: 0x0110 IR: push 828    TOS: 828 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | wait memory (6 left) ; 22: out(1, s[i]);
   DEBUG   machine:simulate      ... log truncated after 300 ticks
 out_no_cache: |
   What is your name?

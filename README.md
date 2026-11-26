@@ -131,7 +131,7 @@ push x ; store         []
 
 - Стековый процессор: операнды на стеке данных, вершина в регистре TOS, под ней NOS
   (`DS[SP-1]`).
-- Регистры: `PC`, `IR`, `AR`, `TOS`, `SP`, `RSP`, флаги `IE` и `INT`.
+- Регистры: `PC`, `IR`, `MAR`, `TOS`, `SP`, `RSP`, флаги `IE` и `INT`.
 - Память доступна только через `load`/`store`, адрес на вершине стека.
 - Ввод-вывод портовый: порт 0 ввод, порт 1 вывод символа.
 - Прерывание от устройства ввода проверяется между инструкциями.
@@ -152,7 +152,7 @@ push x ; store         []
 
 ### Набор инструкций
 
-Выборка: 2 такта (`AR <- PC`, чтение памяти). Обращение к памяти: попадание в кеш
+Выборка: 2 такта (`MAR <- PC`, чтение памяти). Обращение к памяти: попадание в кеш
 1 такт, промах 11, промах с вытеснением грязной строки 21, без кеша 10. В таблице такты
 исполнения при попадании.
 
@@ -227,12 +227,12 @@ python machine.py <target.bin> <input> [--no-cache]
 | Сигнал | Действие |
 |--------|----------|
 | `latch_pc` + `sel_pc` | `PC <- PC + 4 / IR.operand / RS[RSP-1] / 0x0004` |
-| `latch_ar` + `sel_ar` | `AR <- PC / TOS` |
+| `latch_mar` + `sel_mar` | `MAR <- PC / TOS` |
 | `latch_ir` | `IR <- MDR` |
 | `latch_tos` + `sel_tos` | `TOS <- ALU / NOS / IR.operand / MDR / порт ввода` |
 | `ds_push` / `ds_pop` | `DS[SP] <- TOS, SP++` / `SP--` |
 | `rs_push` / `rs_pop` | `RS[RSP] <- PC, RSP++` / `RSP--` |
-| `mem_read` / `mem_write` | `MDR <- mem[AR]` / `mem[AR] <- TOS` через кеш, ответ `ready` |
+| `mem_read` / `mem_write` | `MDR <- mem[MAR]` / `mem[MAR] <- TOS` через кеш, ответ `ready` |
 | `port_out` | `порт вывода <- TOS` |
 | `set_ie` / `clear_ie`, `set_int` / `clear_int` | флаги `IE` и `INT` |
 
@@ -265,13 +265,13 @@ write-allocate. Адрес делится на `tag | set | offset`. При пр
 Журнал `cat`, ввод `[(50, 'H'), (1050, 'i'), (2050, 0)]`:
 
 ```text
-TICK:     49 | 0x005C exec 2 | PC: 0x0060 AR: 0x0150 IR: load        TOS: 336 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x0150: miss set 5 way 1, fill 0x0150, wait memory (10 left) ; 13: while (head == tail) {
-TICK:     50 | 0x005C exec 2 | PC: 0x0060 AR: 0x0150 IR: load        TOS: 336 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | input 'H' -> IRQ, wait memory (9 left) ; 13: while (head == tail) {
+TICK:     49 | 0x005C exec 2 | PC: 0x0060 MAR: 0x0150 IR: load        TOS: 336 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | mem read 0x0150: miss set 5 way 1, fill 0x0150, wait memory (10 left) ; 13: while (head == tail) {
+TICK:     50 | 0x005C exec 2 | PC: 0x0060 MAR: 0x0150 IR: load        TOS: 336 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 | input 'H' -> IRQ, wait memory (9 left) ; 13: while (head == tail) {
 ...
-TICK:     59 | 0x005C exec 2 | PC: 0x0060 AR: 0x0150 IR: load        TOS: 0 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 13: while (head == tail) {
-TICK:     60 | 0x005C irq    | PC: 0x0004 AR: 0x0150 IR: load        TOS: 0 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 13: while (head == tail) {
-TICK:     61 | 0x0004 fetch  | PC: 0x0004 AR: 0x0004 IR: load        TOS: 0 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; interrupt vector
-TICK:     62 | 0x0004 read   | PC: 0x0008 AR: 0x0004 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem read 0x0004: hit set 0 way 0 ; interrupt vector
+TICK:     59 | 0x005C exec 2 | PC: 0x0060 MAR: 0x0150 IR: load        TOS: 0 NOS: 0 SP: 1 RSP: 2 IE: 1 INT: 0 ; 13: while (head == tail) {
+TICK:     60 | 0x005C irq    | PC: 0x0004 MAR: 0x0150 IR: load        TOS: 0 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; 13: while (head == tail) {
+TICK:     61 | 0x0004 fetch  | PC: 0x0004 MAR: 0x0004 IR: load        TOS: 0 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 ; interrupt vector
+TICK:     62 | 0x0004 read   | PC: 0x0008 MAR: 0x0004 IR: jmp 0x0014  TOS: 0 NOS: 0 SP: 1 RSP: 3 IE: 0 INT: 1 | mem read 0x0004: hit set 0 way 0 ; interrupt vector
 ```
 
 ## Тестирование
