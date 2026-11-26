@@ -109,7 +109,7 @@ class PcSel(Enum):
     VECTOR = "int vector"
 
 
-class ArSel(Enum):
+class MarSel(Enum):
     PC = "PC"
     TOS = "TOS"
 
@@ -135,7 +135,7 @@ class MemOp(Enum):
 @dataclass(frozen=True)
 class Signals:
     pc: PcSel | None = None
-    ar: ArSel | None = None
+    mar: MarSel | None = None
     tos: TosSel | None = None
     ir: bool = False
     ds: StackOp | None = None
@@ -190,7 +190,7 @@ class DataPath:
         self.output = output_device
         self.pc = RESET_VECTOR
         self.ir = Instruction(Opcode.NOP)
-        self.ar = 0
+        self.mar = 0
         # В памяти слова беззнаковые, знак появляется только в TOS.
         self.mdr = 0
         self.tos = 0
@@ -210,10 +210,10 @@ class DataPath:
     def memory_access(self, op: MemOp) -> Access:
         try:
             if op is MemOp.READ:
-                access = self.memory.read(self.ar)
+                access = self.memory.read(self.mar)
                 self.mdr = access.value
                 return access
-            return self.memory.write(self.ar, self.tos & WORD_MASK)
+            return self.memory.write(self.mar, self.tos & WORD_MASK)
         except MemoryAccessError as error:
             raise MachineError(str(error)) from error
 
@@ -272,13 +272,13 @@ class DataPath:
         new_tos = self.tos if signals.tos is None else self.tos_mux(signals.tos)
         new_pc = self.pc if signals.pc is None else self.pc_mux(signals.pc)
         events = self.ports(signals, new_tos)
-        if signals.ar is not None:
-            self.ar = self.pc if signals.ar is ArSel.PC else self.tos
+        if signals.mar is not None:
+            self.mar = self.pc if signals.mar is MarSel.PC else self.tos
         if signals.ir:
             try:
                 self.ir = decode(self.mdr)
             except ValueError as error:
-                raise MachineError(f"invalid instruction 0x{self.mdr:08X} at 0x{self.ar:04X}") from error
+                raise MachineError(f"invalid instruction 0x{self.mdr:08X} at 0x{self.mar:04X}") from error
         if signals.ds is not None:
             self.data_stack(signals.ds)
         if signals.rs is not None:
@@ -310,7 +310,7 @@ class Phase(Enum):
     INTERRUPT = "irq"
 
 
-FETCH_ADDRESS = Signals(ar=ArSel.PC)
+FETCH_ADDRESS = Signals(mar=MarSel.PC)
 FETCH_INSTRUCTION = Signals(mem=MemOp.READ, ir=True, pc=PcSel.NEXT)
 ENTER_INTERRUPT = Signals(rs=StackOp.PUSH, pc=PcSel.VECTOR, ie=False, interrupt=True)
 POP_TO_TOS = Signals(tos=TosSel.NOS, ds=StackOp.POP)
@@ -338,10 +338,10 @@ def execute_steps(opcode: Opcode, zero: bool) -> tuple[Signals, ...]:
         return (ONE_STEP[opcode],)
     match opcode:
         case Opcode.LOAD:
-            return Signals(ar=ArSel.TOS), Signals(mem=MemOp.READ, tos=TosSel.MEM)
+            return Signals(mar=MarSel.TOS), Signals(mem=MemOp.READ, tos=TosSel.MEM)
         case Opcode.STORE:
             return (
-                Signals(ar=ArSel.TOS, tos=TosSel.NOS, ds=StackOp.POP),
+                Signals(mar=MarSel.TOS, tos=TosSel.NOS, ds=StackOp.POP),
                 Signals(mem=MemOp.WRITE),
                 POP_TO_TOS,
             )
@@ -384,7 +384,7 @@ class ControlUnit:
         if signals.mem is not None:
             if self.wait == 0:
                 access = self.dp.memory_access(signals.mem)
-                events.append(f"mem {signals.mem.value} 0x{self.dp.ar:04X}: {access.event}")
+                events.append(f"mem {signals.mem.value} 0x{self.dp.mar:04X}: {access.event}")
                 self.wait = access.ticks
             self.wait -= 1
             if self.wait > 0:
@@ -417,7 +417,7 @@ class ControlUnit:
         phase = f"exec {self.step + 1}" if self.phase is Phase.EXECUTE else self.phase.value
         nos = dp.ds[dp.sp - 1] if dp.sp else 0
         state = (
-            f"PC: 0x{dp.pc:04X} AR: 0x{dp.ar:04X} IR: {dp.ir!s:<11} TOS: {dp.tos} NOS: {nos} "
+            f"PC: 0x{dp.pc:04X} MAR: 0x{dp.mar:04X} IR: {dp.ir!s:<11} TOS: {dp.tos} NOS: {nos} "
             f"SP: {dp.sp} RSP: {dp.rsp} IE: {dp.ie:d} INT: {dp.in_interrupt:d}"
         )
         source = self.sources.get(self.instr_address, "")
