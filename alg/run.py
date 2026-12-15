@@ -1,7 +1,7 @@
 import argparse
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
@@ -26,7 +26,8 @@ def main():
             str(args.source),
             str(binary),
             str(ast),
-        ]
+        ],
+        check=False,
     )
     if translation.returncode:
         return translation.returncode
@@ -46,12 +47,12 @@ def main():
             input_path = default_input
 
     if input_path is not None:
-        return subprocess.run([*command, str(input_path), *flags]).returncode
+        return subprocess.run([*command, str(input_path), *flags], check=False).returncode
 
     with TemporaryDirectory() as temp_dir:
         empty_input = Path(temp_dir) / "input.txt"
         empty_input.touch()
-        return subprocess.run([*command, str(empty_input), *flags]).returncode
+        return subprocess.run([*command, str(empty_input), *flags], check=False).returncode
 
 
 if __name__ == "__main__":

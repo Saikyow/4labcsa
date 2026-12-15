@@ -7,16 +7,6 @@ import sys
 from dataclasses import dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 
-from alg.isa import (
-    IMM_MAX,
-    IMM_MIN,
-    RESET_VECTOR,
-    WORD_MASK,
-    WORD_SIZE,
-    Instruction,
-    Opcode,
-    words_to_bytes,
-)
 from alg.compiler.lexer import LexerError
 from alg.compiler.parser import (
     Assign,
@@ -40,6 +30,16 @@ from alg.compiler.parser import (
     While,
     dump,
     parse,
+)
+from alg.isa import (
+    IMM_MAX,
+    IMM_MIN,
+    RESET_VECTOR,
+    WORD_MASK,
+    WORD_SIZE,
+    Instruction,
+    Opcode,
+    words_to_bytes,
 )
 
 BINARY_OPCODES = {

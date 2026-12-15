@@ -58,6 +58,7 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "*_test.py" = ["S101"]  # assert в тестах
+"alg/run.py" = ["S603"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10

@@ -12,7 +12,6 @@ from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 
-from alg.simulator.cache import Access, Cache, DirectMemory, Memory, MemoryAccessError
 from alg.isa import (
     INTERRUPT_VECTOR,
     PORT_INPUT,
@@ -26,6 +25,7 @@ from alg.isa import (
     decode,
     to_signed,
 )
+from alg.simulator.cache import Access, Cache, DirectMemory, Memory, MemoryAccessError
 
 MEMORY_WORDS = 4096
 DATA_STACK_SIZE = 32
