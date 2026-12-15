@@ -18,19 +18,23 @@ def main():
     binary = output_dir / f"{args.source.stem}.bin"
     ast = output_dir / f"{args.source.stem}.ast"
 
-    translation = subprocess.run([
-        sys.executable,
-        "-m", "alg.compiler.translator",
-        str(args.source),
-        str(binary),
-        str(ast),
-    ])
+    translation = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "alg.compiler.translator",
+            str(args.source),
+            str(binary),
+            str(ast),
+        ]
+    )
     if translation.returncode:
         return translation.returncode
 
     command = [
         sys.executable,
-        "-m", "alg.simulator.machine",
+        "-m",
+        "alg.simulator.machine",
         str(binary),
     ]
     flags = ["--no-cache"] if args.no_cache else []

@@ -139,10 +139,7 @@ def check_call_graph(program: Program) -> set[str]:
     # Локальные переменные статические, поэтому запрещены рекурсия и общие с обработчиком функции.
     functions = {func.name: func for func in program.functions}
     library_only = PRINT_FUNCTIONS - functions.keys()
-    graph = {
-        func.name: called_functions(func.body) - library_only
-        for func in program.functions
-    }
+    graph = {func.name: called_functions(func.body) - library_only for func in program.functions}
     for func in program.functions:
         for callee in graph[func.name]:
             if callee not in functions:
