@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from lexer import Token, tokenize
+from alg.compiler.lexer import Token, tokenize
 
 
 @dataclass(frozen=True)

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from isa import WORD_SIZE
+from alg.isa import WORD_SIZE
 
 MEMORY_LATENCY = 10
 HIT_LATENCY = 1

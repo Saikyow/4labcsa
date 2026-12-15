@@ -102,6 +102,7 @@ class Lexer:
     def emit(self, kind: str, value: str) -> None:
         self.tokens.append(Token(kind, value, self.line))
 
+
     def read_while(self, predicate: Callable[[str], bool]) -> str:
         start = self.pos
         while self.peek() and predicate(self.peek()):

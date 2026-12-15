@@ -10,12 +10,12 @@ from typing import Any
 
 import pytest
 
-import machine
-import translator
-from isa import bytes_to_words
+from alg.compiler import translator
+from alg.isa import bytes_to_words
+from alg.simulator import machine
 
 LOG_LIMIT = 300
-EXAMPLES = Path(__file__).parent / "examples"
+EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 
 
 def hex_dump(data: bytes) -> str:

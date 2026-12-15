@@ -4,10 +4,10 @@
 from __future__ import annotations
 
 import sys
-from dataclasses import dataclass, field, fields, is_dataclass
+from dataclasses import dataclass, field, fields, is_dataclass, replace
 from pathlib import Path
 
-from isa import (
+from alg.isa import (
     IMM_MAX,
     IMM_MIN,
     RESET_VECTOR,
@@ -17,8 +17,8 @@ from isa import (
     Opcode,
     words_to_bytes,
 )
-from lexer import LexerError
-from parser import (
+from alg.compiler.lexer import LexerError
+from alg.compiler.parser import (
     Assign,
     Binary,
     Block,
@@ -69,6 +69,8 @@ BUILTINS = {
     "ei": (0, False),
     "di": (0, False),
 }
+
+PRINT_FUNCTIONS = {"print", "print_str", "print_char"}
 
 ENTRY_POINT = "main"
 # Точка в начале, чтобы не совпасть с именами из программы.
@@ -133,10 +135,14 @@ def reachable(graph: dict[str, set[str]], root: str) -> set[str]:
     return seen
 
 
-def check_call_graph(program: Program) -> None:
+def check_call_graph(program: Program) -> set[str]:
     # Локальные переменные статические, поэтому запрещены рекурсия и общие с обработчиком функции.
     functions = {func.name: func for func in program.functions}
-    graph = {func.name: called_functions(func.body) for func in program.functions}
+    library_only = PRINT_FUNCTIONS - functions.keys()
+    graph = {
+        func.name: called_functions(func.body) - library_only
+        for func in program.functions
+    }
     for func in program.functions:
         for callee in graph[func.name]:
             if callee not in functions:
@@ -155,11 +161,14 @@ def check_call_graph(program: Program) -> None:
                 handlers[0].line,
                 f"functions shared with interrupt handler: {sorted(shared)}",
             )
+    return reachable(graph, handlers[0].name) if handlers else set()
 
 
 class CodeGen:
-    def __init__(self, program: Program) -> None:
+    def __init__(self, program: Program, interrupt_functions: set[str]) -> None:
         self.program = program
+        self.interrupt_functions = interrupt_functions
+        self.print_helpers: dict[tuple[str, bool], str] = {}
         self.functions = {func.name: func for func in program.functions}
         self.code: list[Op | Label] = []
         self.data: list[DataItem] = []
@@ -174,6 +183,9 @@ class CodeGen:
         return f".{hint}{self.label_counter}"
 
     def emit(self, opcode: Opcode, operand: int | str = 0, note: str = "") -> None:
+        func = self.scope.function
+        if func is not None and func.name.startswith(".stdlib_"):
+            note = note or func.name
         self.code.append(Op(opcode, operand, 0 if note else self.line, note))
 
     def mark(self, label: str) -> None:
@@ -233,6 +245,12 @@ class CodeGen:
         self.emit(Opcode.HALT, note="start")
         for func in self.program.functions:
             self.function(func)
+        if self.print_helpers:
+            path = Path(__file__).with_name("stdlib.alg")
+            library = parse(path.read_text(encoding="utf-8"))
+            functions = {func.name: func for func in library.functions}
+            for (name, _), label in self.print_helpers.items():
+                self.function(replace(functions[name], name=label))
 
     def declare_global(self, var: Let) -> None:
         self.line = var.line
@@ -415,6 +433,9 @@ class CodeGen:
             self.builtin(name, args, line)
             return
         func = self.functions.get(name)
+        if func is None and name in PRINT_FUNCTIONS:
+            self.print_call(name, args, line)
+            return
         if func is None:
             raise TranslationError(line, f"undefined function '{name}'")
         if len(args) != len(func.params):
@@ -422,6 +443,24 @@ class CodeGen:
         for arg in args:
             self.expr(arg)
         self.emit(Opcode.CALL, name)
+
+    def print_call(self, name: str, args: tuple[Expr, ...], line: int) -> None:
+        if not args:
+            raise TranslationError(line, f"'{name}' expects at least 1 argument")
+        if name != "print" and len(args) != 1:
+            raise TranslationError(line, f"'{name}' expects 1 argument, got {len(args)}")
+
+        func = self.scope.function
+        in_irq = func is not None and func.name in self.interrupt_functions
+        context = "irq" if in_irq else "main"
+
+        for index, arg in enumerate(args):
+            if index:
+                self.emit(Opcode.DROP)
+            helper = "print_str" if name == "print" and isinstance(arg, String) else name
+            label = self.print_helpers.setdefault((helper, in_irq), f".stdlib_{context}_{helper}")
+            self.expr(arg)
+            self.emit(Opcode.CALL, label)
 
     def builtin(self, name: str, args: tuple[Expr, ...], line: int) -> None:
         if len(args) != BUILTINS[name][0]:
@@ -480,8 +519,7 @@ def link(codegen: CodeGen) -> list[MemoryWord]:
 
 def translate(source: str) -> tuple[Program, list[MemoryWord]]:
     program = parse(source)
-    check_call_graph(program)
-    codegen = CodeGen(program)
+    codegen = CodeGen(program, check_call_graph(program))
     codegen.generate()
     return program, link(codegen)
 

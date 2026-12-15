@@ -12,8 +12,8 @@ from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 
-from cache import Access, Cache, DirectMemory, Memory, MemoryAccessError
-from isa import (
+from alg.simulator.cache import Access, Cache, DirectMemory, Memory, MemoryAccessError
+from alg.isa import (
     INTERRUPT_VECTOR,
     PORT_INPUT,
     PORT_OUTPUT,
